@@ -40,6 +40,8 @@ $html = <<<HTML
     <ul>
         $artistlist
     </ul>
+    <a href="/add-artist.php" class="btn btn-primary mt-3">Ajouter un artiste</a>
+
 </div>
 HTML;
 

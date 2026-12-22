@@ -1,0 +1,91 @@
+<?php
+
+// DataBase essentielle pour la page de l'artiste
+
+require_once "inc/page.inc.php";
+require_once "inc/database.inc.php";
+require_once "inc/utils.inc.php";
+require_once "inc/components.inc.php";
+
+$db = null;
+try {
+    $db = new DatabaseManager(
+        "mysql:host=mysql;dbname=lowify;charset=utf8mb4",
+        "lowify",
+        "lowifypassword",
+    );
+} catch (PDOException $e) {
+    handleError("Impossible de se connecter à la base de données");
+}
+//Fin de la Database
+
+
+$artistId = validateIntInput($_GET['id'] ?? null);
+if ($artistId === null) {
+    handleError("Identifiant d'artiste invalide");
+}
+
+$artists = [];
+try {
+    $artists = $db->executeQuery(<<<SQL
+        SELECT *
+        FROM artist
+        WHERE id = :id
+        SQL, ["id" => $artistId]);
+} catch (PDOException $e) {
+    handleError("Erreur lors de la récupération de l'artiste");
+}
+
+if (1 !== count($artists)) {
+    handleError("Artiste introuvable");
+}
+
+$artist = $artists[0];
+
+$songs = [];
+try {
+    $songs = $db->executeQuery(<<<SQL
+        SELECT song.id, song.name, song.duration, song.note, album.cover
+        FROM song
+        INNER JOIN album ON song.album_id = album.id
+        WHERE song.artist_id = :id
+        ORDER BY song.note DESC
+        LIMIT 5
+        SQL, ["id" => $artistId]);
+} catch (PDOException $e) {
+    handleError("Imposible de lire les titres de l'artiste");
+}
+
+$albums = [];
+try {
+    $albums = $db->executeQuery(<<<SQL
+        SELECT id, name, cover, release_date
+        FROM album
+        WHERE artist_id = :id
+        ORDER BY release_date DESC
+        SQL, ["id" => $artistId]);
+} catch (PDOException $e) {
+    handleError("Impossible de lire les albums de l'artiste");
+}
+
+
+$HTML = <<<HtmlArtist
+<div class="container mt-2">
+    <h1>
+        {$artist['name']}
+    </h1>
+    <ul>
+        <img src="{$artist['cover']}" alt="Cover de l'artiste">
+        {$artist['monthly_listeners']}
+    </ul>
+    <a href="/add-artist.php" class="btn btn-primary mt-3">Ajouter un artiste</a>
+
+</div>
+HtmlArtist;
+
+echo new HTMLPAGE("Lowify - Artistes")
+    // ->setupBoostrap()
+    // ->setupNavigationTransition()
+    ->addcontent($HTML)
+    ->addStylesheet('/lowify.css')
+    ->render();
