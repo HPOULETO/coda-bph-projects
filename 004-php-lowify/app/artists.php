@@ -10,11 +10,11 @@ try {
     $db = new DatabaseManager(
         "mysql:host=mysql;dbname=lowify;charset=utf8mb4",
         "lowify",
-        "lowifypassword"
+        "lowifypassword",
     );
 } catch (pdoException $e) {
-        handleError("Impossible de se connecter à la base de données."); //gestion des erreurs lors de la connexion à la base de données
-    }
+    handleError("Impossible de se connecter à la base de données."); //gestion des erreurs lors de la connexion à la base de données
+}
 $artists = [];
 try {
     $artists = $db->executeQuery(<<<SQL
@@ -28,7 +28,7 @@ try {
 $artistlist = "";
 foreach ($artists as $artist) {
     $name = $artist['name'];
-   $artistlist .= renderArtistList($artist);
+    $artistlist .= renderArtistList($artist);
 }
 
 
@@ -40,7 +40,6 @@ $html = <<<HTML
     <ul>
         $artistlist
     </ul>
-    <a href="/add-artist.php" class="btn btn-primary mt-3">Ajouter un artiste</a>
 
 </div>
 HTML;

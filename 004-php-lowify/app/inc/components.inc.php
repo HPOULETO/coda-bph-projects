@@ -1,14 +1,14 @@
 <?php
 
-function renderArtistList(array $artistData): string {
+function renderArtistList(array $artistData): string
+{
     $name = $artistData['name'];
     $cover = $artistData['cover'];
-    
+
     return <<<HTML
         <div>
-            <img src="$cover" alt="$name" />
-            <p>$name</p>
+            <a href="/artist.php?id={$artistData['id']}"><img src="$cover" alt="$name" /></a>
+            <a href="/artist.php?id={$artistData['id']}"><p>$name</p></a>
         </div>
-
 HTML;
 }

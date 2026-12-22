@@ -69,6 +69,13 @@ try {
 }
 
 
+$topTitresHTML = afficherTopTitres($songs);
+$albumsHTML = afficherAlbums($albums);
+$artist['monthly_listeners'] = auditeursMensuelsConvertisseur((int) htmlspecialchars($artist['monthly_listeners']));
+$artist['name'] = htmlspecialchars($artist['name'] ?? '');
+$artist['cover'] = htmlspecialchars($artist['cover'] ?? '');
+$artist['biography'] = htmlspecialchars($artist['biography'] ?? '');
+
 $HTML = <<<HtmlArtist
 <div class="container mt-2">
     <h1>
@@ -76,10 +83,15 @@ $HTML = <<<HtmlArtist
     </h1>
     <ul>
         <img src="{$artist['cover']}" alt="Cover de l'artiste">
-        {$artist['monthly_listeners']}
+        {$artist['monthly_listeners']} auditeurs mensuels
     </ul>
-    <a href="/add-artist.php" class="btn btn-primary mt-3">Ajouter un artiste</a>
-
+    <ul>
+        <p>{$artist['biography']}</p>
+    </ul>
+    <h2>Top 5 des titres</h2>
+    {$topTitresHTML}
+    <h2>Albums</h2>
+    {$albumsHTML}
 </div>
 HtmlArtist;
 
