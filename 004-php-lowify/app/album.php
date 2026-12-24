@@ -25,8 +25,6 @@ if ($albumId === null) {
     handleError("Identifiant d'album invalide");
 }
 
-
-
 $albums = [];
 try {
     $albums = $db->executeQuery(<<<SQL

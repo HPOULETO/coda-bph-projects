@@ -2,7 +2,7 @@
 
 function handleError(string $message): void
 {
-    header("Location: /error.php?message=" . urlencode($message));
+    header("Location: /error.php?message=" . urlencode($message) . "&redirect=" . urlencode($_SERVER['REQUEST_URI']));
     exit;
 }
 
@@ -68,6 +68,36 @@ function afficherTitres(array $songs): string
     $HTML = "<ul>";
     foreach ($songs as $song) {
         $HTML .= "<li>" . htmlspecialchars($song['name']) . "\n (" . htmlspecialchars(FormatageDureeSon((int) $song['duration'])) . "\n" . ") - Note: " . htmlspecialchars($song['note']) . "</li>";
+    }
+    $HTML .= "</ul>";
+    return $HTML;
+}
+
+function top5Artists(array $artists): string
+{
+    $HTML = "<ul>";
+    foreach ($artists as $artist) {
+        $HTML .= "<li>" . htmlspecialchars($artist['name']) . " - " . htmlspecialchars(auditeursMensuelsConvertisseur((int) $artist['monthly_listeners'])) . " <img src=\"{$artist['cover']}\" alt=\"Cover\"> <a href=\"artist.php?id={$artist['id']}\">Voir l'artiste</a></li>";
+    }
+    $HTML .= "</ul>";
+    return $HTML;
+}
+
+function top5RecentsAlbums(array $albums): string
+{
+    $HTML = "<ul>";
+    foreach ($albums as $album) {
+        $HTML .= "<li>" . htmlspecialchars($album['name']) . " (" . htmlspecialchars(anneeDeSortieConvertisseur($album['release_date'])) . ") <img src=\"{$album['cover']}\" alt=\"Cover\"> <a href=\"album.php?id={$album['id']}\">Voir l'album</a></li>";
+    }
+    $HTML .= "</ul>";
+    return $HTML;
+}
+
+function top5Releases(array $albums): string
+{
+    $HTML = "<ul>";
+    foreach ($albums as $album) {
+        $HTML .= "<li>" . htmlspecialchars($album['name']) . " (" . htmlspecialchars(anneeDeSortieConvertisseur($album['release_date'])) . ") <img src=\"{$album['cover']}\" alt=\"Cover\"> <a href=\"album.php?id={$album['id']}\">Voir l'album</a></li>";
     }
     $HTML .= "</ul>";
     return $HTML;
