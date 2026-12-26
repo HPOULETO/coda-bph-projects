@@ -1,11 +1,18 @@
 <?php
 
+session_start();
+
 require_once "inc/page.inc.php";
+require_once "inc/utils.inc.php";
 
 $erreurMessage = htmlspecialchars($_GET['message'] ?? "");
-$erreurLien = htmlspecialchars($_GET['redirect'] ?? "index.php");
+$erreurLien = ($_GET['redirect'] ?? ("/index.php"));
+if (!str_starts_with($erreurLien, '/') || str_starts_with($erreurLien, '//')) {
+    $erreurLien = '/index.php';
+}
+$erreurLien = htmlspecialchars($erreurLien, ENT_QUOTES, 'UTF-8');
 
-$html = <<<HTML
+$HTML = <<<HTML
 <h1>Une erreur est survenue</h1>
 <p>$erreurMessage</p>
 <a href="$erreurLien">Réessayer</a>
@@ -33,7 +40,7 @@ HTML;
 
 
 
-echo new HTMLPAGE("Erreur")
-    ->addcontent($html)
+echo new HTMLPAGE("Lowify - Erreur")
+    ->addcontent(NavBar() . $HTML)
     ->addStylesheet('/lowify.css')
     ->render();

@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 require_once 'inc/database.inc.php';
 require_once 'inc/page.inc.php';
 require_once 'inc/utils.inc.php';
@@ -89,6 +91,6 @@ HTMLIndex;
 echo new HTMLPAGE("Lowify - Accueil")
     // ->setupBoostrap()
     // ->setupNavigationTransition()
-    ->addcontent($HTML)
+    ->addcontent(NavBar() . $HTML)
     ->addStylesheet('/lowify.css')
     ->render();

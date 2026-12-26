@@ -1943,3 +1943,202 @@ body > p > a:hover {
   background-color: var(--spotify-green-hover);
   transform: scale(1.04);
 }
+
+/* --------------------------------------------------------------------------
+   18. Barre de navigation (NavBar) & Pages Authentification (login / register)
+   -------------------------------------------------------------------------- */
+body > nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(18, 18, 18, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 32px;
+}
+
+body > nav > ul {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body > nav > ul > li {
+  display: flex;
+  align-items: center;
+}
+
+body > nav > ul > li > a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+body > nav > ul > li > a:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Lien Accueil mis en avant */
+body > nav > ul > li > a[href="/index.php"] {
+  color: var(--text-primary);
+  font-family: var(--font-title);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+/* Badge e-mail connecté poussé à droite */
+body > nav > ul > li:not(:has(a)) {
+  order: 98;
+  margin-left: auto;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Bouton Déconnexion à l'extrême droite */
+body > nav > ul > li:has(> a[href="/logout.php"]) {
+  order: 99;
+}
+
+body > nav > ul > li > a[href="/logout.php"] {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text-primary);
+}
+
+body > nav > ul > li > a[href="/logout.php"]:hover {
+  border-color: #f15e6c;
+  color: #f15e6c;
+  background-color: rgba(241, 94, 108, 0.1);
+}
+
+/* Liens Connexion / Inscription poussés à droite */
+body > nav > ul > li:has(> a[href="/login.php"]) {
+  margin-left: auto;
+}
+
+body > nav > ul > li > a[href="/register.php"] {
+  background-color: var(--text-primary);
+  color: var(--text-black);
+}
+
+body > nav > ul > li > a[href="/register.php"]:hover {
+  background-color: #f0f0f0;
+  color: var(--text-black);
+  transform: scale(1.04);
+}
+
+/* Carte d'authentification (login.php & register.php) */
+.container:has(.auth_page) {
+  max-width: 460px;
+  margin: 56px auto;
+  padding: 36px 32px;
+  background-color: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.container:has(.auth_page) .auth_page {
+  font-size: 28px;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.container:has(.auth_page) form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  margin: 18px 0 0;
+}
+
+.container:has(.auth_page) .auth {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.container:has(.auth_page) .form-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.container:has(.auth_page) .form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid #727272;
+  background-color: #121212;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.container:has(.auth_page) .form-control:hover {
+  border-color: var(--text-primary);
+}
+
+.container:has(.auth_page) .form-control:focus {
+  border-color: var(--spotify-green);
+  box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.25);
+}
+
+.container:has(.auth_page) .auth-submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 24px;
+  font-size: 15px;
+}
+
+/* Liste d'erreurs sur register.php (annule la grille de cartes) */
+.container:has(.auth_page) > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background-color: rgba(241, 94, 108, 0.12);
+  border: 1px solid rgba(241, 94, 108, 0.35);
+}
+
+.container:has(.auth_page) > ul:empty {
+  display: none;
+}
+
+.container:has(.auth_page) > ul > li {
+  display: block;
+  background: transparent;
+  padding: 2px 0;
+  border-radius: 0;
+  color: #ff8a94;
+  font-size: 13px;
+  font-weight: 600;
+  transform: none;
+}
+
+.container:has(.auth_page) > ul > li:hover {
+  background: transparent;
+  transform: none;
+}

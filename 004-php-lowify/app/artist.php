@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 // DataBase essentielle pour la page de l'artiste
 
 require_once "inc/page.inc.php";
@@ -95,9 +97,9 @@ $HTML = <<<HtmlArtist
 </div>
 HtmlArtist;
 
-echo new HTMLPAGE("Lowify - Artistes")
+echo new HTMLPAGE("Lowify - " . $artist['name'])
     // ->setupBoostrap()
     // ->setupNavigationTransition()
-    ->addcontent($HTML)
+    ->addcontent(NavBar() . $HTML)
     ->addStylesheet('/lowify.css')
     ->render();

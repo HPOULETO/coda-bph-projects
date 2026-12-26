@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 require_once 'inc/database.inc.php';
 require_once 'inc/page.inc.php';
 require_once 'inc/utils.inc.php';
@@ -32,7 +34,7 @@ foreach ($artists as $artist) {
 }
 
 
-$html = <<<HTML
+$HTML = <<<HTML
 <div class="container mt-2">
     <h1>
         Artistes
@@ -47,6 +49,6 @@ HTML;
 echo new HTMLPAGE("Lowify - Artistes")
     // ->setupBoostrap()
     // ->setupNavigationTransition()
-    ->addcontent($html)
+    ->addcontent(NavBar() . $HTML)
     ->addStylesheet('/lowify.css')
     ->render();

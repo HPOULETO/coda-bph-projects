@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 // DataBase essentielle pour la page de search
 
 require_once "inc/page.inc.php";
@@ -106,6 +108,6 @@ HTMLsearch;
 echo new HTMLPAGE("Lowify - Recherche")
     // ->setupBoostrap()
     // ->setupNavigationTransition()
-    ->addcontent($HTML)
+    ->addcontent(NavBar() . $HTML)
     ->addStylesheet('/lowify.css')
     ->render();

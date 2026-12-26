@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 // DataBase essentielle pour la page de l'album
 
 require_once "inc/page.inc.php";
@@ -20,7 +22,6 @@ try {
 //Fin de la Database
 
 $albumId = validateIntInput($_GET['id'] ?? null);
-$artistId = validateIntInput($_GET['artist_id'] ?? null);
 if ($albumId === null) {
     handleError("Identifiant d'album invalide");
 }
@@ -57,9 +58,6 @@ if (empty($artist)) {
 $artist = $artist[0];
 
 $song = [];
-$song['name'] = htmlspecialchars($song['name'] ?? '');
-$song['duration'] = htmlspecialchars($song['duration'] ?? '');
-$song['note'] = htmlspecialchars($song['note'] ?? '');
 try {
     $song = $db->executeQuery(<<<SQL
         SELECT id, name, duration, note
@@ -78,10 +76,10 @@ $album['name'] = htmlspecialchars($album['name']);
 $album['cover'] = htmlspecialchars($album['cover']);
 $artist['name'] = htmlspecialchars($artist['name']);
 
+$album['release_date'] = anneeDeSortieConvertisseur($album['release_date'] ?? '');
 
 
-
-$html = <<<HTMLAlbum
+$HTML = <<<HTMLAlbum
 <div class="container mt-2">
     <h1>
         {$album['name']}
@@ -89,7 +87,6 @@ $html = <<<HTMLAlbum
     <ul>
         <img src="{$album['cover']}" alt="Cover de l'artiste">
         {$album['release_date']} 
-        <li>Artiste : {$artist['name']}</li>
        <a href="artist.php?id={$artist['id']}"><li>Nom de l'artiste : {$artist['name']}</li></a>
     </ul>
     <ul>
@@ -100,7 +97,7 @@ $html = <<<HTMLAlbum
 
 
 HTMLAlbum;
-echo new HTMLPAGE("Album")
-    ->addcontent($html)
+echo new HTMLPAGE("Lowify - " . $album['name'])
+    ->addcontent(NavBar() . $HTML)
     ->addStylesheet('/lowify.css')
     ->render();

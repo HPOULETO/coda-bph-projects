@@ -2,8 +2,8 @@
 
 function renderArtistList(array $artistData): string
 {
-    $name = $artistData['name'];
-    $cover = $artistData['cover'];
+    $name = htmlspecialchars($artistData['name']);
+    $cover = htmlspecialchars($artistData['cover']);
 
     return <<<HTML
         <div>
