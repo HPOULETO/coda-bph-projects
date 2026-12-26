@@ -16,6 +16,8 @@ try {
     handleError("Impossible de se connecter à la base de données."); //gestion des erreurs lors de la connexion à la base de données
 }
 
+
+
 $top5Artists = [];
 try {
     $top5Artists = $db->executeQuery(<<<SQL
@@ -70,37 +72,20 @@ $topReleases = top5Releases($top5Releases);
 
 $HTML = <<<HTMLIndex
 <div class="container mt-2">
-    <h2>
-    Top 5 Artists
+    <form method="GET" action="/search.php">
+        <input type="text" name="query" placeholder="Votre artiste super nul...">
+        <button type="submit">Rechercher</button>
+    </form>
+    
+    <h2>Top 5 Artists </h2>
     $topArtists
-    </h2>
-    <h2>Top 5 Recent Albums
+    <h2>Top 5 Recent Albums </h2>
     $topRecentsAlbums
-    </h2>
-    <h2>Top 5 Releases
+    <h2>Top 5 Releases </h2>
     $topReleases
-    </h2>
     <p><a href="/artists.php">Voir tous les artistes</a></p>
 </div>
 HTMLIndex;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 echo new HTMLPAGE("Lowify - Accueil")
     // ->setupBoostrap()
     // ->setupNavigationTransition()

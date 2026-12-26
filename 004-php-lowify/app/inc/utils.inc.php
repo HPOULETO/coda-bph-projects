@@ -6,6 +6,16 @@ function handleError(string $message): void
     exit;
 }
 
+function Rechercher(string $query): string
+{
+    $query = trim($query); // Ca sert à enlever le superflu de la recherche
+    if ($query === '') {
+        header("Location: /index.php?message=");
+        exit;
+    }
+    return $query;
+}
+
 function validateIntInput(mixed $input): ?int
 {
     // on nettoie l'input
@@ -100,5 +110,41 @@ function top5Releases(array $albums): string
         $HTML .= "<li>" . htmlspecialchars($album['name']) . " (" . htmlspecialchars(anneeDeSortieConvertisseur($album['release_date'])) . ") <img src=\"{$album['cover']}\" alt=\"Cover\"> <a href=\"album.php?id={$album['id']}\">Voir l'album</a></li>";
     }
     $HTML .= "</ul>";
+    return $HTML;
+}
+
+function afficherRechercheArtistes(array $artists): string
+{
+    $HTML = "";
+    if (empty($artists)) {
+        return "<p>Aucun artiste trouvé.</p>";
+    }
+    foreach ($artists as $artist) {
+        $HTML .= "<li>" . htmlspecialchars($artist['artist_name']) . " <img src=\"{$artist['cover']}\" alt=\"Cover\"> <a href=\"artist.php?id={$artist['id']}\">Voir l'artiste</a></li>";
+    }
+    return $HTML;
+}
+
+function afficherRechercheAlbums(array $albums): string
+{
+    $HTML = "";
+    if (empty($albums)) {
+        return "<p>Aucun album trouvé.</p>";
+    }
+    foreach ($albums as $album) {
+        $HTML .= "<li>" . htmlspecialchars($album['album_name']) . " (" . htmlspecialchars($album['artist_name']) . " - " . htmlspecialchars(anneeDeSortieConvertisseur($album['release_date'])) . ") <img src=\"{$album['cover']}\" alt=\"Cover\"> <a href=\"album.php?id={$album['id']}\">Voir l'album</a></li>";
+    }
+    return $HTML;
+}
+
+function afficherRechercheChansons(array $songs): string
+{
+    $HTML = "";
+    if (empty($songs)) {
+        return "<p>Aucune chanson trouvée.</p>";
+    }
+    foreach ($songs as $song) {
+        $HTML .= "<li>" . htmlspecialchars($song['song_name']) . " (" . htmlspecialchars($song['artist_name']) . " - " . htmlspecialchars($song['album_name']) . " - " . FormatageDureeSon((int) $song['duration']) . " - " . htmlspecialchars($song['note']) . ")</li>";
+    }
     return $HTML;
 }
