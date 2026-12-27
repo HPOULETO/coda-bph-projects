@@ -1632,8 +1632,18 @@ ol {
 /* --------------------------------------------------------------------------
    17. Style Spotify Desktop natif pour le HTML du projet
    -------------------------------------------------------------------------- */
+html {
+  height: auto;
+  min-height: 100%;
+  background-color: #121212;
+}
+
 body {
-  background: linear-gradient(180deg, #1f1f1f 0%, #121212 360px, #121212 100%);
+  height: auto;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 420px at 50% -40px, rgba(29, 185, 84, 0.22) 0%, rgba(29, 185, 84, 0.06) 45%, transparent 75%),
+    linear-gradient(180deg, #1b2820 0%, #121212 380px, #121212 100%);
   background-color: #121212;
   background-attachment: fixed;
 }
@@ -1675,24 +1685,26 @@ body {
   margin-bottom: 32px;
 }
 
-/* En-têtes Artiste / Album (pochette 232x232 comme sur Spotify Desktop) */
+/* En-têtes Artiste / Album (carte compacte équilibrée) */
 .container > ul:has(> img) {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 28px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 18, 18, 0.6) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  align-items: center;
+  gap: 24px;
+  min-width: min(100%, 560px);
+  max-width: 100%;
+  background: linear-gradient(135deg, rgba(29, 185, 84, 0.28) 0%, rgba(24, 24, 24, 0.88) 60%, rgba(18, 18, 18, 0.96) 100%);
+  border: 1px solid rgba(30, 215, 96, 0.22);
   border-radius: 12px;
-  padding: 28px;
-  font-size: 15px;
+  padding: 20px 28px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .container > ul:has(> img) > img {
-  width: 232px;
-  height: 232px;
+  width: 176px;
+  height: 176px;
   object-fit: cover;
   border-radius: 8px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
@@ -1945,27 +1957,35 @@ body > p > a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   18. Barre de navigation (NavBar) & Pages Authentification (login / register)
+   18. Barre de navigation flottante en verre (NavBar) & Pages Auth
    -------------------------------------------------------------------------- */
 body > nav {
   position: sticky;
-  top: 0;
+  top: 14px;
   z-index: 100;
-  background-color: rgba(18, 18, 18, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 14px 32px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 14px auto 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, rgba(36, 36, 36, 0.78) 0%, rgba(18, 18, 18, 0.86) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 body > nav > ul {
-  max-width: 1440px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
 }
 
 body > nav > ul > li {
@@ -1976,70 +1996,96 @@ body > nav > ul > li {
 body > nav > ul > li > a {
   display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
+  padding: 9px 18px;
   border-radius: var(--radius-pill);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
-  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 body > nav > ul > li > a:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.09);
+  text-decoration: none;
 }
 
-/* Lien Accueil mis en avant */
+/* Lien Accueil & état actif (.active sur l'onglet courant) */
 body > nav > ul > li > a[href="/index.php"] {
-  color: var(--text-primary);
   font-family: var(--font-title);
   font-size: 15px;
+  font-weight: 800;
   letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-/* Badge e-mail connecté poussé à droite */
+body > nav > ul > li > a.active {
+  color: var(--text-black);
+  background-color: var(--spotify-green);
+  border-color: var(--spotify-green);
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(30, 215, 96, 0.35);
+}
+
+body > nav > ul > li > a[href="/liked_songs.php"]:hover {
+  color: #c4b5fd;
+  background-color: rgba(139, 92, 246, 0.16);
+}
+
+body > nav > ul > li > a[href="/liked_songs.php"].active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+  border-color: rgba(196, 181, 253, 0.4);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+}
+
+body > nav > ul > li > a[href="/playlists.php"]:hover {
+  color: var(--spotify-green);
+  background-color: rgba(29, 185, 84, 0.14);
+}
+
+/* Badge e-mail connecté avec séparateur discret */
 body > nav > ul > li:not(:has(a)) {
   order: 98;
-  margin-left: auto;
-  padding: 7px 14px;
+  margin-left: 6px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
 }
 
-/* Bouton Déconnexion à l'extrême droite */
+/* Bouton Déconnexion */
 body > nav > ul > li:has(> a[href="/logout.php"]) {
   order: 99;
 }
 
 body > nav > ul > li > a[href="/logout.php"] {
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--text-primary);
 }
 
 body > nav > ul > li > a[href="/logout.php"]:hover {
-  border-color: #f15e6c;
-  color: #f15e6c;
-  background-color: rgba(241, 94, 108, 0.1);
+  border-color: rgba(241, 94, 108, 0.65);
+  color: #ff8a94;
+  background-color: rgba(241, 94, 108, 0.14);
 }
 
-/* Liens Connexion / Inscription poussés à droite */
-body > nav > ul > li:has(> a[href="/login.php"]) {
-  margin-left: auto;
-}
-
+/* Liens Connexion / Inscription */
 body > nav > ul > li > a[href="/register.php"] {
   background-color: var(--text-primary);
   color: var(--text-black);
+  font-weight: 700;
 }
 
 body > nav > ul > li > a[href="/register.php"]:hover {
-  background-color: #f0f0f0;
+  background-color: var(--spotify-green);
   color: var(--text-black);
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 /* Carte d'authentification (login.php & register.php) */
@@ -2141,4 +2187,998 @@ body > nav > ul > li > a[href="/register.php"]:hover {
 .container:has(.auth_page) > ul > li:hover {
   background: transparent;
   transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   19. Partie 4 — Likes, Playlists & Actions (lowify.css)
+   -------------------------------------------------------------------------- */
+
+/* Listes de titres avec boutons d'action (liked_songs.php, playlist.php, album.php) */
+.container > ul:has(> ul) {
+  display: block;
+}
+
+.container > ul:has(> li > form) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.container > ul > li:has(> form),
+.container ul ul li:has(> form) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  background-color: #181818;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.container > ul > li:has(> form):hover,
+.container ul ul li:has(> form):hover {
+  background-color: #282828;
+  transform: none;
+}
+
+/* Formulaires compacts dans les lignes de chansons (Liker / Ne plus liker / Retirer) */
+.container li form {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  gap: 8px;
+}
+
+.container li form button {
+  padding: 6px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  background-color: rgba(29, 185, 84, 0.14);
+  border: 1px solid rgba(30, 215, 96, 0.45);
+  color: var(--spotify-green);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.container li form button:hover {
+  border-color: var(--spotify-green);
+  color: var(--text-black);
+  background-color: var(--spotify-green);
+  transform: scale(1.04);
+}
+
+/* Bouton "Retirer" dans playlist.php */
+.container li form[action*="remove_from_playlist"] button {
+  background-color: rgba(241, 94, 108, 0.1);
+  border-color: rgba(241, 94, 108, 0.35);
+  color: #ff8a94;
+}
+
+.container li form[action*="remove_from_playlist"] button:hover {
+  border-color: #f15e6c;
+  color: #000000;
+  background-color: #f15e6c;
+}
+
+/* Lien "Ajouter à une playlist" discret en pill */
+.container li a[href*="add_to_playlist.php"] {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.container li:has(> form) > a[href*="add_to_playlist.php"] {
+  margin-left: auto;
+}
+
+.container li a[href*="add_to_playlist.php"]:hover {
+  border-color: var(--spotify-green);
+  color: var(--spotify-green);
+  background-color: rgba(29, 185, 84, 0.1);
+  text-decoration: none;
+}
+
+/* Page playlists.php (formulaire de création + grille de playlists) */
+.container form[action*="create_playlist"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.container form[action*="create_playlist"] > ul {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.container form[action*="create_playlist"] > ul > li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(29, 185, 84, 0.14) 0%, #181818 65%);
+  border: 1px solid rgba(30, 215, 96, 0.16);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.container form[action*="create_playlist"] > ul > li:hover {
+  background: linear-gradient(145deg, rgba(29, 185, 84, 0.24) 0%, #242424 70%);
+  border-color: rgba(30, 215, 96, 0.45);
+  transform: translateY(-2px);
+}
+
+.container form[action*="create_playlist"] > ul > li > a {
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.container form[action*="create_playlist"] > ul > li > a:hover {
+  color: var(--spotify-green);
+}
+
+/* Bouton "Supprimer la playlist" dans playlist.php */
+.container form[action*="delete_playlist"] {
+  margin-top: 24px;
+}
+
+.container form[action*="delete_playlist"] button {
+  background-color: rgba(241, 94, 108, 0.14);
+  border: 1px solid rgba(241, 94, 108, 0.45);
+  color: #ff8a94;
+}
+
+.container form[action*="delete_playlist"] button:hover {
+  background-color: #f15e6c;
+  border-color: #f15e6c;
+  color: #000000;
+}
+
+/* Page add_to_playlist.php (sélecteur de playlist) */
+.container form[action*="add_to_playlist"] {
+  max-width: 480px;
+  padding: 28px;
+  background-color: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.container form[action*="add_to_playlist"] select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #727272;
+  background-color: #121212;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.container form[action*="add_to_playlist"] select:hover,
+.container form[action*="add_to_playlist"] select:focus {
+  border-color: var(--spotify-green);
+}
+
+/* --------------------------------------------------------------------------
+   20. Animation machine à écrire 100 % CSS sur la barre de recherche
+   -------------------------------------------------------------------------- */
+.container form[action="/search.php"] {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 44px;
+  justify-content: center;
+}
+
+.container form[action="/search.php"] input[name="query"],
+.container form[action="/search.php"] button {
+  position: relative;
+  z-index: 1;
+}
+
+.container form[action="/search.php"] input[name="query"] {
+  flex: 0 1 auto;
+  width: clamp(280px, 42vw, 460px);
+  background-color: rgba(24, 24, 24, 0.92);
+  border: 1px solid rgba(30, 215, 96, 0.25);
+}
+
+/* Halo plasma organique GPU 60fps (blur statique mis en cache GPU + transform/opacity uniquement) */
+.container form[action="/search.php"]::after {
+  content: "";
+  position: absolute;
+  inset: -42px -64px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse 34% 46% at 28% 48%, rgba(123, 255, 79, 0.78) 0%, rgba(30, 215, 96, 0.34) 42%, transparent 72%),
+    radial-gradient(ellipse 36% 48% at 72% 52%, rgba(0, 245, 196, 0.72) 0%, rgba(0, 255, 135, 0.3) 44%, transparent 72%),
+    radial-gradient(ellipse 40% 46% at 50% 46%, rgba(30, 215, 96, 0.65) 0%, rgba(29, 185, 84, 0.24) 45%, transparent 74%);
+  filter: blur(24px);
+  opacity: 0.85;
+  will-change: transform, opacity;
+  animation:
+    lowify-blob-drift 9.7s ease-in-out infinite alternate,
+    lowify-blob-aura 13.3s ease-in-out infinite alternate;
+  transition: opacity 0.3s ease;
+}
+
+.container form[action="/search.php"]:focus-within input[name="query"] {
+  border-color: rgba(30, 215, 96, 0.7);
+  box-shadow: 0 0 0 3px rgba(30, 215, 96, 0.16), 0 0 28px rgba(30, 215, 96, 0.22);
+}
+
+.container form[action="/search.php"]:focus-within::after {
+  opacity: 1;
+}
+
+@keyframes lowify-blob-drift {
+  0%   { transform: translate3d(-18px, -6px, 0) scale(0.95, 0.9) rotate(-3deg); }
+  33%  { transform: translate3d(20px, -8px, 0) scale(1.08, 1.12) rotate(3deg); }
+  66%  { transform: translate3d(-12px, 9px, 0) scale(1.05, 0.92) rotate(-2.5deg); }
+  100% { transform: translate3d(16px, 5px, 0) scale(0.98, 1.07) rotate(2deg); }
+}
+
+@keyframes lowify-blob-aura {
+  0%   { opacity: 0.72; }
+  50%  { opacity: 0.98; }
+  100% { opacity: 0.78; }
+}
+
+.container form[action="/search.php"] input[name="query"]::placeholder {
+  color: transparent;
+}
+
+.container form[action="/search.php"] input[name="query"]:focus::placeholder {
+  color: var(--text-subdued);
+}
+
+.container form[action="/search.php"]:has(input[name="query"]:placeholder-shown:not(:focus))::before {
+  content: "Rechercher Charles-Raymond Rocher";
+  position: absolute;
+  left: 21px;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.2;
+  padding-right: 3px;
+  border-right: 2px solid var(--spotify-green);
+  animation:
+    lowify-typewriter 16s ease-in-out infinite,
+    lowify-caret 0.75s step-end infinite;
+}
+
+@keyframes lowify-typewriter {
+  0%       { content: "Rechercher Charles-Raymond Rocher"; max-width: 0; }
+  8%       { content: "Rechercher Charles-Raymond Rocher"; max-width: 36ch; }
+  19%      { content: "Rechercher Charles-Raymond Rocher"; max-width: 36ch; }
+  24.9%    { content: "Rechercher Charles-Raymond Rocher"; max-width: 0; }
+
+  25%      { content: "Rechercher Timothée Fernandes"; max-width: 0; }
+  33%      { content: "Rechercher Timothée Fernandes"; max-width: 32ch; }
+  44%      { content: "Rechercher Timothée Fernandes"; max-width: 32ch; }
+  49.9%    { content: "Rechercher Timothée Fernandes"; max-width: 0; }
+
+  50%      { content: "Rechercher Martine-Nathalie Leclerc"; max-width: 0; }
+  58%      { content: "Rechercher Martine-Nathalie Leclerc"; max-width: 38ch; }
+  69%      { content: "Rechercher Martine-Nathalie Leclerc"; max-width: 38ch; }
+  74.9%    { content: "Rechercher Martine-Nathalie Leclerc"; max-width: 0; }
+
+  75%      { content: "Rechercher Stéphanie Legendre"; max-width: 0; }
+  83%      { content: "Rechercher Stéphanie Legendre"; max-width: 32ch; }
+  94%      { content: "Rechercher Stéphanie Legendre"; max-width: 32ch; }
+  100%     { content: "Rechercher Stéphanie Legendre"; max-width: 0; }
+}
+
+@keyframes lowify-caret {
+  0%, 100% { border-right-color: var(--spotify-green); }
+  50%      { border-right-color: transparent; }
+}
+
+/* --------------------------------------------------------------------------
+   21. Transitions fluides entre pages (Cross-Document View Transitions CSS)
+   -------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+body > nav {
+  view-transition-name: lowify-navbar;
+}
+
+::view-transition-old(root) {
+  animation: lowify-page-out 240ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: lowify-page-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lowify-page-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.99);
+  }
+}
+
+@keyframes lowify-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Fallback universel (Zen Browser / Firefox) : entrée fluide du contenu */
+.container {
+  animation: lowify-page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   22. Direction "Bioluminescent Dark" (Spotify x Xbox 2001 — dosé & élégant)
+   -------------------------------------------------------------------------- */
+html {
+  background-color: #070b08;
+}
+
+body {
+  background: transparent;
+  background-color: transparent;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+body > *:not(nav) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Titres de sections avec repère bioluminescent */
+.container h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+
+.container h2::before {
+  content: "";
+  width: 4px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7bff4f 0%, #1ed760 55%, #00d4aa 100%);
+  box-shadow: 0 0 12px rgba(30, 215, 96, 0.55);
+  flex-shrink: 0;
+}
+
+/* Cartes artistes / albums / top titres en verre sombre fumé (GPU-friendly) */
+.container > ul > div,
+.container > ul > li,
+.container > ul > a > li {
+  background: linear-gradient(165deg, rgba(19, 26, 22, 0.82) 0%, rgba(11, 15, 13, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.container > ul > div:hover,
+.container > ul > li:hover,
+.container > ul > a:hover > li {
+  background: linear-gradient(165deg, rgba(34, 48, 39, 0.88) 0%, rgba(20, 26, 22, 0.96) 100%);
+  border-color: rgba(30, 215, 96, 0.36);
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.62),
+    0 0 26px rgba(29, 185, 84, 0.16),
+    inset 0 1px 0 rgba(123, 255, 79, 0.14);
+}
+
+/* Reflet organique discret sur les pochettes au survol */
+.container > ul > div:hover img,
+.container > ul > li:hover img,
+.container > ul > a:hover > li img {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(30, 215, 96, 0.18);
+}
+
+/* En-tête Artiste / Album avec lueur bioluminescente vivante */
+.container > ul:has(> img) {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(29, 185, 84, 0.2) 0%, rgba(16, 22, 19, 0.92) 58%, rgba(12, 16, 14, 0.96) 100%);
+  border: 1px solid rgba(30, 215, 96, 0.22);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.55),
+    0 0 36px rgba(29, 185, 84, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.container > ul:has(> img)::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(ellipse 48% 55% at 24% 45%, rgba(123, 255, 79, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 48% 55% at 76% 55%, rgba(0, 212, 170, 0.14) 0%, transparent 68%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: lowify-header-breathe 14s ease-in-out infinite alternate;
+}
+
+.container > ul:has(> img) > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes lowify-header-breathe {
+  0%   { transform: translate3d(-4%, -2%, 0) scale(0.96); opacity: 0.7; }
+  100% { transform: translate3d(5%, 3%, 0) scale(1.06); opacity: 1; }
+}
+
+/* Bloc biographie en verre fumé */
+.container > ul:has(> p) {
+  background: rgba(16, 22, 18, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Lignes de tracklist tactiles (album.php, playlist.php, liked_songs.php) */
+.container > ul > li:has(> form),
+.container ul ul li:has(> form) {
+  background: rgba(20, 25, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.container > ul > li:has(> form):hover,
+.container ul ul li:has(> form):hover {
+  background: rgba(29, 40, 33, 0.88);
+  border-color: rgba(30, 215, 96, 0.28);
+  transform: translateX(4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 16px rgba(29, 185, 84, 0.08);
+}
+
+/* Nuance violette dédiée sur la page Chansons likées (clin d'œil Spotify Liked Songs) */
+.container > ul > li:has(> form[action*="like_song"]):hover {
+  background: rgba(34, 24, 52, 0.85);
+  border-color: rgba(167, 139, 250, 0.38);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(139, 92, 246, 0.14);
+}
+
+/* Boutons principaux avec léger relief tactile & halo émeraude */
+.container > p > a,
+.container > a,
+.container form[action="/search.php"] button,
+.container form[action*="create_playlist"] button,
+.container form[action*="add_to_playlist"] button,
+.container:has(.auth_page) button,
+.btn-primary {
+  background: linear-gradient(180deg, #27e36b 0%, #1db954 100%);
+  box-shadow:
+    0 6px 20px rgba(29, 185, 84, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.container > p > a:hover,
+.container > a:hover,
+.container form[action="/search.php"] button:hover,
+.container form[action*="create_playlist"] button:hover,
+.container form[action*="add_to_playlist"] button:hover,
+.container:has(.auth_page) button:hover,
+.btn-primary:hover {
+  background: linear-gradient(180deg, #3df07e 0%, #1ed760 100%);
+  box-shadow:
+    0 8px 26px rgba(30, 215, 96, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* Cartes Auth & Ajouter à une playlist en verre fumé + aura discrète */
+.container:has(.auth_page),
+.container form[action*="add_to_playlist"] {
+  background: linear-gradient(165deg, rgba(24, 31, 27, 0.88) 0%, rgba(14, 18, 16, 0.96) 100%);
+  border: 1px solid rgba(30, 215, 96, 0.16);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(29, 185, 84, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Scrollbar discrète accordée au thème */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0e0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 215, 96, 0.24);
+  border-radius: 999px;
+  border: 2px solid #0b0e0c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 215, 96, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   23. Signature "Xbox 2001 Living Chamber" (fond plasma GPU 60fps sur TOUT le site)
+   -------------------------------------------------------------------------- */
+/* Deux nappes plasma pré-fondues (0 filter:blur, 100% transform/opacity GPU) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Couche 1 : Nappe plasma Xbox 2001 x Spotify multi-noyaux */
+body::before {
+  background:
+    radial-gradient(ellipse 36% 32% at 24% 28%, rgba(123, 255, 79, 0.26) 0%, rgba(30, 215, 96, 0.12) 38%, transparent 72%),
+    radial-gradient(ellipse 38% 34% at 78% 26%, rgba(0, 245, 196, 0.22) 0%, rgba(16, 185, 129, 0.1) 40%, transparent 72%),
+    radial-gradient(ellipse 40% 34% at 68% 76%, rgba(30, 215, 96, 0.24) 0%, rgba(29, 185, 84, 0.1) 42%, transparent 74%),
+    radial-gradient(ellipse 34% 36% at 26% 78%, rgba(123, 255, 79, 0.18) 0%, rgba(6, 95, 70, 0.08) 44%, transparent 74%);
+  animation: xbox-bg-drift-a 19.3s ease-in-out infinite alternate;
+}
+
+/* Couche 2 : Orbes liquides en contre-phase (cycles premiers : 23.3s / 13.7s) */
+body::after {
+  background:
+    radial-gradient(ellipse 34% 28% at 72% 40%, rgba(123, 255, 79, 0.2) 0%, rgba(30, 215, 96, 0.08) 42%, transparent 72%),
+    radial-gradient(ellipse 32% 36% at 30% 60%, rgba(0, 245, 196, 0.2) 0%, rgba(29, 185, 84, 0.08) 44%, transparent 74%),
+    radial-gradient(circle at 50% 48%, rgba(30, 215, 96, 0.12) 0%, transparent 56%);
+  animation:
+    xbox-bg-drift-b 23.3s ease-in-out infinite alternate,
+    xbox-bg-pulse 13.7s ease-in-out infinite alternate;
+}
+
+@keyframes xbox-bg-drift-a {
+  0%   { transform: translate3d(-4vw, -3vh, 0) scale(1) rotate(-2deg); }
+  33%  { transform: translate3d(5vw, -2vh, 0) scale(1.07) rotate(3deg); }
+  66%  { transform: translate3d(-2vw, 5vh, 0) scale(1.03) rotate(-3deg); }
+  100% { transform: translate3d(4vw, 3vh, 0) scale(1.06) rotate(2deg); }
+}
+
+@keyframes xbox-bg-drift-b {
+  0%   { transform: translate3d(4vw, 3vh, 0) scale(1.05) rotate(3deg); }
+  40%  { transform: translate3d(-5vw, -3vh, 0) scale(0.96) rotate(-4deg); }
+  75%  { transform: translate3d(3vw, -5vh, 0) scale(1.08) rotate(2.5deg); }
+  100% { transform: translate3d(-4vw, 4vh, 0) scale(1.01) rotate(-2deg); }
+}
+
+@keyframes xbox-bg-pulse {
+  0%   { opacity: 0.65; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.72; }
+}
+
+/* Lueur liquide statique propre sous la navbar flottante (0 repaint) */
+body > nav {
+  border-color: rgba(30, 215, 96, 0.24);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(29, 185, 84, 0.16),
+    inset 0 1px 0 rgba(123, 255, 79, 0.18);
+}
+
+/* Reflet liquide qui balaye les cartes au survol */
+.container > ul > div,
+.container > ul > li:not(:has(> form)),
+.container > ul > a > li {
+  position: relative;
+  overflow: hidden;
+}
+
+.container > ul > div::after,
+.container > ul > li:not(:has(> form))::after,
+.container > ul > a > li::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(123, 255, 79, 0.12) 48%,
+    rgba(30, 215, 96, 0.2) 50%,
+    rgba(0, 245, 196, 0.1) 52%,
+    transparent 62%
+  );
+  transform: translateX(-70%) rotate(8deg);
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.container > ul > div:hover::after,
+.container > ul > li:not(:has(> form)):hover::after,
+.container > ul > a:hover > li::after {
+  transform: translateX(70%) rotate(8deg);
+}
+
+/* Lueur propre sur l'onglet actif (0 box-shadow repaint) */
+body > nav > ul > li > a.active {
+  box-shadow: 0 0 16px rgba(30, 215, 96, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  body > nav,
+  body > nav > ul > li > a.active,
+  .container > ul:has(> img)::before,
+  .container form[action="/search.php"]::after {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   24. Xbox 2001 x Spotify Overdrive — Effets vivants sur TOUT le site
+   -------------------------------------------------------------------------- */
+
+/* 24.1 Chambre d'énergie Xbox subtile en arrière-plan (anneaux concentriques visibles) */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 18%,
+      rgba(30, 215, 96, 0.04) 0px,
+      rgba(30, 215, 96, 0.04) 1px,
+      transparent 1px,
+      transparent 78px
+    );
+  animation: xbox-chamber-pulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes xbox-chamber-pulse {
+  0%   { opacity: 0.45; }
+  100% { opacity: 0.85; }
+}
+
+/* 24.2 Titres H1 bioluminescents + barre H2 vivante façon égaliseur audio */
+.container h1 {
+  text-shadow:
+    0 2px 24px rgba(30, 215, 96, 0.22),
+    0 0 48px rgba(123, 255, 79, 0.08);
+  animation: xbox-title-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes xbox-title-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.container h2::before {
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+  animation: xbox-eq-bar 2.4s ease-in-out infinite;
+}
+
+@keyframes xbox-eq-bar {
+  0%, 100% { transform: scaleY(0.75); opacity: 0.78; }
+  35%      { transform: scaleY(1.22); opacity: 1; }
+  65%      { transform: scaleY(0.92); opacity: 0.88; }
+}
+
+/* 24.3 Apparition en cascade des cartes (Accueil, Artistes, Recherche, Albums) */
+@keyframes xbox-card-cascade {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.container > ul > div,
+.container > ul > li:not(:has(> form)),
+.container > ul > a > li,
+.container form[action*="create_playlist"] > ul > li {
+  animation: xbox-card-cascade 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.container > ul > :nth-child(1),
+.container form[action*="create_playlist"] > ul > :nth-child(1)  { animation-delay: 30ms; }
+.container > ul > :nth-child(2),
+.container form[action*="create_playlist"] > ul > :nth-child(2)  { animation-delay: 75ms; }
+.container > ul > :nth-child(3),
+.container form[action*="create_playlist"] > ul > :nth-child(3)  { animation-delay: 120ms; }
+.container > ul > :nth-child(4),
+.container form[action*="create_playlist"] > ul > :nth-child(4)  { animation-delay: 165ms; }
+.container > ul > :nth-child(5),
+.container form[action*="create_playlist"] > ul > :nth-child(5)  { animation-delay: 210ms; }
+.container > ul > :nth-child(6),
+.container form[action*="create_playlist"] > ul > :nth-child(6)  { animation-delay: 255ms; }
+.container > ul > :nth-child(7)  { animation-delay: 300ms; }
+.container > ul > :nth-child(8)  { animation-delay: 345ms; }
+.container > ul > :nth-child(9)  { animation-delay: 390ms; }
+.container > ul > :nth-child(10) { animation-delay: 435ms; }
+
+/* Anneau plasma vert autour des avatars circulaires d'artistes au survol (artists.php) */
+.container > ul > div img {
+  border: 2px solid rgba(30, 215, 96, 0.14);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.container > ul > div:hover img {
+  transform: scale(1.05);
+  border-color: rgba(123, 255, 79, 0.72);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(30, 215, 96, 0.38),
+    0 0 48px rgba(123, 255, 79, 0.16);
+}
+
+/* 24.4 En-tête Artiste / Album : pochette avec liseré organique + double halo plasma */
+.container > ul:has(> img) > img {
+  border: 1px solid rgba(123, 255, 79, 0.28);
+  box-shadow:
+    0 14px 38px rgba(0, 0, 0, 0.68),
+    0 0 28px rgba(30, 215, 96, 0.22);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.container > ul:has(> img):hover > img {
+  transform: scale(1.03) rotate(-0.8deg);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.72),
+    0 0 38px rgba(123, 255, 79, 0.38);
+}
+
+/* 24.5 Tracklists (album.php, playlist.php, liked_songs.php) : rail d'énergie qui s'allume au survol */
+.container > ul > li:has(> form),
+.container ul ul li:has(> form) {
+  position: relative;
+  overflow: hidden;
+  animation: xbox-track-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.container > ul > li:has(> form)::before,
+.container ul ul li:has(> form)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7bff4f 0%, #1ed760 55%, #00f5c4 100%);
+  box-shadow: 0 0 12px rgba(123, 255, 79, 0.8);
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.container > ul > li:has(> form):hover::before,
+.container ul ul li:has(> form):hover::before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* Rail violet bioluminescent sur Chansons likées */
+.container > ul > li:has(> form[action*="like_song"])::before {
+  background: linear-gradient(180deg, #c4b5fd 0%, #8b5cf6 55%, #6d28d9 100%);
+  box-shadow: 0 0 14px rgba(167, 139, 250, 0.85);
+}
+
+@keyframes xbox-track-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.container ul ul li:has(> form):nth-child(1),
+.container > ul > li:has(> form):nth-child(1) { animation-delay: 25ms; }
+.container ul ul li:has(> form):nth-child(2),
+.container > ul > li:has(> form):nth-child(2) { animation-delay: 55ms; }
+.container ul ul li:has(> form):nth-child(3),
+.container > ul > li:has(> form):nth-child(3) { animation-delay: 85ms; }
+.container ul ul li:has(> form):nth-child(4),
+.container > ul > li:has(> form):nth-child(4) { animation-delay: 115ms; }
+.container ul ul li:has(> form):nth-child(5),
+.container > ul > li:has(> form):nth-child(5) { animation-delay: 145ms; }
+.container ul ul li:has(> form):nth-child(6),
+.container > ul > li:has(> form):nth-child(6) { animation-delay: 175ms; }
+.container ul ul li:has(> form):nth-child(7),
+.container > ul > li:has(> form):nth-child(7) { animation-delay: 205ms; }
+.container ul ul li:has(> form):nth-child(8),
+.container > ul > li:has(> form):nth-child(8) { animation-delay: 235ms; }
+
+/* 24.6 Cartes de Playlists (playlists.php) : noyau plasma dans le coin + balayage lumineux */
+.container form[action*="create_playlist"] > ul > li {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.container form[action*="create_playlist"] > ul > li::before {
+  content: "";
+  position: absolute;
+  top: -35px;
+  right: -35px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123, 255, 79, 0.28) 0%, rgba(30, 215, 96, 0.1) 45%, transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.container form[action*="create_playlist"] > ul > li:hover::before {
+  transform: scale(1.45);
+  opacity: 1;
+}
+
+/* 24.7 Pages Auth (login.php, register.php) & add_to_playlist.php : halo plasma vivant derrière la console */
+.container:has(.auth_page),
+.container form[action*="add_to_playlist"] {
+  position: relative;
+  isolation: isolate;
+}
+
+.container:has(.auth_page)::before,
+.container form[action*="add_to_playlist"]::before {
+  content: "";
+  position: absolute;
+  inset: -42px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 36px;
+  background:
+    radial-gradient(ellipse 42% 42% at 30% 34%, rgba(123, 255, 79, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 42% at 70% 66%, rgba(0, 245, 196, 0.28) 0%, transparent 72%),
+    radial-gradient(circle at 50% 50%, rgba(29, 185, 84, 0.22) 0%, transparent 72%);
+  filter: blur(28px);
+  opacity: 0.78;
+  will-change: transform, opacity;
+  animation: xbox-auth-breathe 13.1s ease-in-out infinite alternate;
+}
+
+@keyframes xbox-auth-breathe {
+  0%   { transform: scale(0.96) rotate(-2deg); opacity: 0.62; }
+  100% { transform: scale(1.05) rotate(2deg); opacity: 0.94; }
+}
+
+/* 24.8 Page d'erreur (error.php) : clin d'œil Red Ring Xbox subtil et stylé */
+body:has(> h1)::before {
+  background:
+    radial-gradient(ellipse 38% 34% at 28% 32%, rgba(241, 94, 108, 0.28) 0%, rgba(220, 38, 38, 0.12) 40%, transparent 72%),
+    radial-gradient(ellipse 36% 34% at 72% 68%, rgba(255, 115, 130, 0.22) 0%, rgba(185, 28, 28, 0.1) 42%, transparent 74%);
+}
+
+body:has(> h1)::after {
+  background:
+    radial-gradient(ellipse 36% 32% at 54% 46%, rgba(241, 94, 108, 0.2) 0%, transparent 66%);
+}
+
+/* Nuance violette vivante sur la page Chansons likées */
+body:has(.container > ul > li > form[action*="like_song"])::after {
+  background:
+    radial-gradient(ellipse 36% 32% at 72% 35%, rgba(167, 139, 250, 0.24) 0%, rgba(109, 40, 217, 0.1) 42%, transparent 74%),
+    radial-gradient(ellipse 34% 36% at 28% 65%, rgba(30, 215, 96, 0.2) 0%, rgba(16, 185, 129, 0.08) 42%, transparent 74%);
+}
+
+body > h1 {
+  color: #ff8a94;
+  text-shadow: 0 0 28px rgba(241, 94, 108, 0.45);
+  animation: xbox-red-ring-pulse 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes xbox-red-ring-pulse {
+  0%   { text-shadow: 0 0 18px rgba(241, 94, 108, 0.32); }
+  100% { text-shadow: 0 0 36px rgba(241, 94, 108, 0.72); }
+}
+
+/* 24.9 Boutons tactiles avec effet de clic & onde lumineuse */
+.container > p > a:active,
+.container > a:active,
+.container form button:active,
+body > nav > ul > li > a:active {
+  transform: scale(0.95);
+}
+
+/* 24.10 Accessibilité : couper toutes les animations si demandé par l'OS */
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  body::before,
+  body::after,
+  body > nav,
+  body > nav > ul > li > a.active,
+  body > h1,
+  .container,
+  .container h1,
+  .container h2::before,
+  .container > ul > div,
+  .container > ul > li,
+  .container > ul > a > li,
+  .container > ul:has(> img)::before,
+  .container form[action="/search.php"]::after,
+  .container form[action*="create_playlist"] > ul > li,
+  .container:has(.auth_page)::before,
+  .container form[action*="add_to_playlist"]::before {
+    animation: none !important;
+  }
 }

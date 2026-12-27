@@ -18,27 +18,7 @@ $HTML = <<<HTML
 <a href="$erreurLien">Réessayer</a>
 <p>Veuillez vérifier l'URL ou revenir à la page précédente.</p>
 <p><a href="index.php">Retour à l'accueil</a></p>
-
-
-
-
 HTML;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 echo new HTMLPAGE("Lowify - Erreur")
     ->addcontent(NavBar() . $HTML)

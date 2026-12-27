@@ -46,6 +46,14 @@ function FormatageDureeSon(int $duration): string
     return sprintf("%02d:%02d", $minutes, $seconds);
 }
 
+function FormatageDureePlaylist(int $totalDuration): string
+{
+    $hours = intdiv($totalDuration, 3600);
+    $minutes = intdiv($totalDuration % 3600, 60);
+    $seconds = $totalDuration % 60;
+    return sprintf("%02d:%02d:%02d", $hours, $minutes, $seconds);
+}
+
 function anneeDeSortieConvertisseur(string $releaseDate): string
 {
     $releaseYear = strtotime($releaseDate);
@@ -57,7 +65,8 @@ function afficherTopTitres(array $songs): string
 {
     $HTML = "<ul>";
     foreach ($songs as $song) {
-        $HTML .= "<li> cover: <img src=\"{$song['cover']}\" alt=\"Cover\"> - " . htmlspecialchars($song['name']) . "\n (" . htmlspecialchars(FormatageDureeSon((int) $song['duration'])) . "\n" . ") - Note: " . htmlspecialchars($song['note']) . "</li>";
+        $addToPlaylistLink = isset($_SESSION['user_id']) ? "<a href=\"/add_to_playlist.php?id={$song['id']}\">Ajouter à une playlist</a>" : "";
+        $HTML .= "<li> <img src=\"{$song['cover']}\" alt=\"Cover\">" . htmlspecialchars($song['name']) . "\n" . " <br> (" . htmlspecialchars(FormatageDureeSon((int) $song['duration'])) . " ) - Note: " . htmlspecialchars($song['note']) . " {$addToPlaylistLink}</li>";
     }
     $HTML .= "</ul>";
     return $HTML;
@@ -67,20 +76,46 @@ function afficherAlbums(array $albums): string
 {
     $HTML = "<ul>";
     foreach ($albums as $album) {
-        $HTML .= "<a href=\"album.php?id={$album['id']}\"><li> cover: <img src=\"{$album['cover']}\" alt=\"Cover\"> - " . htmlspecialchars($album['name']) . " (" . htmlspecialchars(anneeDeSortieConvertisseur($album['release_date'])) . ")</li></a>";
+        $HTML .= "<a href=\"album.php?id={$album['id']}\"><li> <img src=\"{$album['cover']}\" alt=\"Cover\">" . htmlspecialchars($album['name']) . " (" . htmlspecialchars(anneeDeSortieConvertisseur($album['release_date'])) . ")</li></a>";
     }
     $HTML .= "</ul>";
     return $HTML;
 }
 
-function afficherTitres(array $songs): string
+function afficherTitres(array $songs, bool $isLoggedIn = false, array $likedSongIds = []): string
 {
-    $HTML = "<ul>";
-    foreach ($songs as $song) {
-        $HTML .= "<li>" . htmlspecialchars($song['name']) . "\n (" . htmlspecialchars(FormatageDureeSon((int) $song['duration'])) . "\n" . ") - Note: " . htmlspecialchars($song['note']) . "</li>";
+    if ($isLoggedIn === false) {
+        $HTML = "<ul>";
+        foreach ($songs as $song) {
+            $HTML .= "<li>" . htmlspecialchars($song['name']) . "\n (" . htmlspecialchars(FormatageDureeSon((int) $song['duration'])) . "\n" . ") - Note: " . htmlspecialchars($song['note']) . "</li>";
+        }
+        $HTML .= "</ul>";
+        return $HTML;
+    } else {
+        $isLoggedIn = isset($_SESSION['user_id']);
+        $HTML = "<ul>";
+        foreach ($songs as $song) {
+            $songDuration = htmlspecialchars(FormatageDureeSon((int) $song['duration']));
+            $songName = htmlspecialchars($song['name']);
+            $songNote = htmlspecialchars($song['note']);
+            $label = in_array($song['id'], $likedSongIds) ? "Ne plus liker" : "Liker";
+            $addToPlaylistLink = "<a href=\"/add_to_playlist.php?id={$song['id']}\">Ajouter à une playlist</a>";
+            $HTML .= <<<HTML
+    <li>
+        {$songName} ({$songDuration}) - Note: {$songNote} {$addToPlaylistLink}
+
+    <form method="POST" action="like_song.php">
+        <input type="hidden" name="song_id" value="{$song['id']}">
+        <button type="submit">{$label}</button>
+    </form>
+</li>
+HTML;
+        }
+        $HTML .= "</ul>";
+        return $HTML;
+
     }
-    $HTML .= "</ul>";
-    return $HTML;
+
 }
 
 function top5Artists(array $artists): string
@@ -107,7 +142,7 @@ function top5Releases(array $albums): string
 {
     $HTML = "<ul>";
     foreach ($albums as $album) {
-        $HTML .= "<li>" . htmlspecialchars($album['name']) . " (" . htmlspecialchars(anneeDeSortieConvertisseur($album['release_date'])) . ") <img src=\"{$album['cover']}\" alt=\"Cover\"> <a href=\"album.php?id={$album['id']}\">Voir l'album</a></li>";
+        $HTML .= "<li>" . htmlspecialchars($album['name']) . " (" . htmlspecialchars(anneeDeSortieConvertisseur($album['release_date'])) . ") <img src=\"{$album['cover']}\" alt=\"Cover\"> <a href=\"album.php?id={$album['id']}\">Voir l'album</a> </li>";
     }
     $HTML .= "</ul>";
     return $HTML;
@@ -144,7 +179,8 @@ function afficherRechercheChansons(array $songs): string
         return "<p>Aucune chanson trouvée.</p>";
     }
     foreach ($songs as $song) {
-        $HTML .= "<li>" . htmlspecialchars($song['song_name']) . " (" . htmlspecialchars($song['artist_name']) . " - " . htmlspecialchars($song['album_name']) . " - " . FormatageDureeSon((int) $song['duration']) . " - " . htmlspecialchars($song['note']) . ")</li>";
+        $addToPlaylistLink = isset($_SESSION['user_id']) ? "<a href=\"/add_to_playlist.php?id={$song['id']}\">Ajouter à une playlist</a>" : "";
+        $HTML .= "<li>" . htmlspecialchars($song['song_name']) . " (" . htmlspecialchars($song['artist_name']) . " - " . htmlspecialchars($song['album_name']) . " - " . FormatageDureeSon((int) $song['duration']) . " - " . htmlspecialchars($song['note']) . ") {$addToPlaylistLink}</li>";
     }
     return $HTML;
 }
@@ -192,6 +228,8 @@ function NavBar(): string
     <li>Connecté en tant que {$email}</li>
     <li><a href="/index.php">Accueil</a></li>
     <li><a href="/artists.php">Artistes</a></li>
+    <li><a href="/playlists.php">Playlists</a></li>
+    <li><a href="/liked_songs.php">Chansons likées</a></li>
     <li><a href="/logout.php">Se déconnecter</a></li>
   </ul>
 </nav>
@@ -209,4 +247,93 @@ HTMLNav;
 HTMLNav;
     }
     return $HTML;
+}
+
+function verifyConnection(): bool
+{
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: /login.php");
+        exit;
+    } else {
+        return true;
+    }
+}
+
+function afficherChansonsLikees(array $likedSongs): string
+{
+    if (empty($likedSongs)) {
+        return "<p>Aucune chanson likée pour le moment.</p>";
+    } else {
+        $HTML = "<ul>";
+        foreach ($likedSongs as $song) {
+            $songDuration = htmlspecialchars(FormatageDureeSon((int) $song['duration']));
+            $songName = htmlspecialchars($song['song_name']);
+            $song['artist_name'] = htmlspecialchars($song['artist_name']);
+            $song['album_name'] = htmlspecialchars($song['album_name']);
+            $addToPlaylistLink = "<a href=\"/add_to_playlist.php?id={$song['id']}\">Ajouter à une playlist</a>";
+            $HTML .= <<<HTML
+    <li>
+        {$songName} ({$songDuration}) - Album: {$song['album_name']} - Artiste: {$song['artist_name']} {$addToPlaylistLink}
+
+    <form method="POST" action="like_song.php">
+        <input type="hidden" name="song_id" value="{$song['id']}">
+        <button type="submit">Ne plus liker</button>
+    </form>
+</li>
+HTML;
+        }
+        $HTML .= "</ul>";
+        return $HTML;
+
+    }
+
+}
+
+
+function afficherPlaylists(array $playlists): string
+{
+    if (empty($playlists)) {
+        return "<p>Vous n'avez aucune playlist pour le moment.</p>";
+    } else {
+        $HTML = "<ul>";
+        foreach ($playlists as $playlist) {
+            $playlistName = htmlspecialchars($playlist['name']);
+            $songCount = (int) $playlist['song_count'];
+            $totalDuration = htmlspecialchars(FormatageDureePlaylist((int) $playlist['total_duration']));
+            $HTML .= <<<HTML
+    <li>
+        <a href="playlist.php?id={$playlist['id']}">{$playlistName}</a> - {$songCount} chansons - Durée totale: {$totalDuration}
+    </li>
+HTML;
+        }
+        $HTML .= "</ul>";
+        return $HTML;
+    }
+}
+
+function afficherAjouterPlaylist(array $playlists, array $song): string
+{
+    $options = "";
+    foreach ($playlists as $playlist) {
+        $PlaylistName = htmlspecialchars($playlist['name']);
+        $options .= "<option value=\"{$playlist['id']}\">{$PlaylistName}</option>";
+    }
+
+
+    if (empty($playlists)) {
+        return "<p>Aucune playlist pour le moment.</p><a href=\"/playlists.php\">Créer une playlist</a>";
+    } else {
+        $songName = htmlspecialchars($song['name']);
+        $HTML = <<<HTML
+        <h1>{$songName}</h1>
+        <form method="POST" action="add_to_playlist.php">
+            <input type="hidden" name="song_id" value="{$song['id']}">
+            <select name="playlist_id">
+            {$options}
+            </select>
+            <button type="submit">Ajouter</button>
+        </form>
+HTML;
+        return $HTML;
+    }
 }

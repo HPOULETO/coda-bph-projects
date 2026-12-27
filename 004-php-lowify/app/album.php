@@ -71,12 +71,28 @@ try {
 if (empty($song)) {
     handleError("Aucune chanson trouvée pour cet album");
 }
-$afficherTitres = afficherTitres($song);
 $album['name'] = htmlspecialchars($album['name']);
 $album['cover'] = htmlspecialchars($album['cover']);
 $artist['name'] = htmlspecialchars($artist['name']);
 
 $album['release_date'] = anneeDeSortieConvertisseur($album['release_date'] ?? '');
+
+$likedSongIds = [];
+if ($isLoggedIn = isset($_SESSION['user_id'])) {
+    try {
+        $likedSongIds = $db->executeQuery(<<<SQL
+        SELECT song_id
+        FROM song_like
+        WHERE user_id = :user_id
+        SQL, [':user_id' => $_SESSION['user_id']]);
+        $likedSongIds = array_column($likedSongIds, 'song_id');
+
+    } catch (PDOException $e) {
+        handleError("Impossible de récupérer les chansons likées");
+    }
+}
+$afficherTitres = afficherTitres($song, $isLoggedIn, $likedSongIds);
+
 
 
 $HTML = <<<HTMLAlbum

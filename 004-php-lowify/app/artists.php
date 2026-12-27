@@ -26,13 +26,11 @@ try {
 } catch (pdoException $e) {
     handleError("Impossible de récupérer les artistes."); //gestion des erreurs lors de la récupération des artistes
 }
-
 $artistlist = "";
 foreach ($artists as $artist) {
     $name = $artist['name'];
     $artistlist .= renderArtistList($artist);
 }
-
 
 $HTML = <<<HTML
 <div class="container mt-2">

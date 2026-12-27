@@ -72,10 +72,11 @@ $topArtists = top5Artists($top5Artists);
 $topRecentsAlbums = top5RecentsAlbums($top5RecentsAlbums);
 $topReleases = top5Releases($top5Releases);
 
+$placeholderArtist = htmlspecialchars($top5Artists[array_rand($top5Artists)]['name']);
 $HTML = <<<HTMLIndex
 <div class="container mt-2">
     <form method="GET" action="/search.php">
-        <input type="text" name="query" placeholder="Votre artiste super nul...">
+        <input type="text" name="query" placeholder="Rechercher {$placeholderArtist}...">
         <button type="submit">Rechercher</button>
     </form>
     

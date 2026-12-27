@@ -51,7 +51,7 @@ try {
 $songs = [];
 try {
     $songs = $db->executeQuery(<<<SQL
-        SELECT song.name AS song_name, song.duration, song.note, album.name AS album_name, artist.name AS artist_name
+        SELECT song.id, song.name AS song_name, song.duration, song.note, album.name AS album_name, artist.name AS artist_name
         FROM song
         INNER JOIN album ON song.album_id = album.id
         INNER JOIN artist ON album.artist_id = artist.id
