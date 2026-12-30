@@ -79,8 +79,17 @@ if (empty($songs)) {
         $songName = htmlspecialchars($song['song_name']);
         $artistName = htmlspecialchars($song['artist_name']);
         $duration = FormatageDureeSon((int) $song['duration']);
-        $note = (int) $song['note'];
-        $HTML .= "<li>{$songName} - {$artistName} ({$duration} - Note : {$note})</li>";
+        $note = round((float) $song['note'], 2);
+        $HTML .= <<<HTMLPlaylist
+<li>
+    {$songName} - {$artistName} ({$duration} - Note : {$note})
+    <form method="POST" action="/remove_from_playlist.php">
+        <input type="hidden" name="playlist_id" value="{$playlistId}">
+        <input type="hidden" name="song_id" value="{$song['id']}">
+        <button type="submit">Retirer</button>
+    </form>
+</li>
+HTMLPlaylist;
     }
     $HTML .= "</ul>";
 }
@@ -90,14 +99,11 @@ $HTML = <<<HTMLPlaylist
 <p>Nombre de chansons : {$songCount}</p>
 <p>Durée totale : {$totalDuration}</p>
 {$HTML}
-<form method="POST" action="/remove_from_playlist.php">
-    <input type="hidden" name="playlist_id" value="{$playlistId}">
-    <button type="submit">Retirer</button>
-</form>
 <form method="POST" action="/delete_playlist.php">
     <input type="hidden" name="playlist_id" value="{$playlistId}">
     <button type="submit">Supprimer la Playlist</button>
 </form>
+
 </div>
 HTMLPlaylist;
 

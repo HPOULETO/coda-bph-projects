@@ -41,46 +41,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (Exception $e) {
         handleError("Playlist non trouvée");
     }
-    $song = $db -> executeQuery(
-        <<<SQL
+    try {
+        $song = $db -> executeQuery(
+            <<<SQL
         SELECT id 
         FROM song 
         WHERE id = :id
         SQL,
-        ['id' => $songID]
-    );
-    if (empty($song)) {
-        handleError("Chanson non trouvée");
-    }
-    $playlist = $db -> executeQuery(<<<SQL
+            ['id' => $songID],
+        );
+        if (empty($song)) {
+            handleError("Chanson non trouvée");
+        }
+        $playlist = $db -> executeQuery(
+            <<<SQL
     SELECT id 
     FROM playlist 
     WHERE id = :id 
     AND user_id = :user_id
     SQL,
-        ['id' => $playlistId, 'user_id' => $_SESSION['user_id']]);
-    if (empty($playlist)) {
-        handleError("Playlist non trouvée");
-    }
-    $ExisteDansLaPlaylist = $db -> executeQuery(<<<SQL
+            ['id' => $playlistId, 'user_id' => $_SESSION['user_id']],
+        );
+        if (empty($playlist)) {
+            handleError("Playlist non trouvée");
+        }
+        $ExisteDansLaPlaylist = $db -> executeQuery(
+            <<<SQL
     SELECT song_id 
     FROM playlist_song WHERE playlist_id = :playlist_id
     AND song_id = :song_id
     SQL,
-        ['playlist_id' => $playlistId, 'song_id' => $songID]
-    );
-    if (!empty($ExisteDansLaPlaylist)) {
-        handleError("La chanson est déjà dans la playlist");
-    }
-    $playlistUpdate = $db -> executeUpdate(
-        <<<SQL
+            ['playlist_id' => $playlistId, 'song_id' => $songID],
+        );
+        if (!empty($ExisteDansLaPlaylist)) {
+            handleError("La chanson est déjà dans la playlist");
+        }
+        $playlistUpdate = $db -> executeUpdate(
+            <<<SQL
         INSERT INTO playlist_song (playlist_id, song_id)
         VALUES (:playlist_id, :song_id)
         SQL,
-    ['playlist_id' => $playlistId, 'song_id' => $songID]
-    );
-    header("Location: /playlist.php?id={$playlistId}"); 
-    exit;
+            ['playlist_id' => $playlistId, 'song_id' => $songID],
+        );
+        header("Location: /playlist.php?id={$playlistId}");
+        exit;
+    } catch (PDOException $e) {
+        handleError("Problème d'ajout dans la playlist");
+    }
 } else {
     try {
         $songId = validateIntInput($_GET['id'] ?? null);
@@ -95,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         SQL,
             ['id' => $songId],
         );
-        if (empty($song)){
+        if (empty($song)) {
             handleError("Chanson non trouvée");
         } else {
             $song = $song[0];

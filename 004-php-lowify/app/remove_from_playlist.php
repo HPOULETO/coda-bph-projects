@@ -46,7 +46,6 @@ try {
     handleError("Chanson non trouvée");
 }
 
-$playlistId = "";
 try {
     $SiAppartientAUser = $db ->executeQuery(
         <<<SQL

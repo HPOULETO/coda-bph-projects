@@ -45,6 +45,7 @@ if (!empty($songId)) {
             [':songId' => $songId],
         );
     } catch (PDOException $e) {
+        handleError("Chanson non trouvée");
 
     } if (empty($song)) {
         handleError("Chanson non trouvée");
@@ -92,5 +93,12 @@ if (!empty($like)) {
         handleError("Impossible d'ajouter le like de la chanson");
     }
 }
-header("Location: " . ($_SERVER['HTTP_REFERER'] ?? '/index.php'));
+$referer = $_SERVER['HTTP_REFERER'] ?? '';
+$redirect = '/index.php';
+if (!empty($referer) && parse_url($referer, PHP_URL_HOST) === $_SERVER['HTTP_HOST']) {
+    $path = parse_url($referer, PHP_URL_PATH) ?: '/index.php';
+    $query = parse_url($referer, PHP_URL_QUERY);
+    $redirect = $query ? "{$path}?{$query}" : $path;
+}
+header("Location: {$redirect}");
 exit;
